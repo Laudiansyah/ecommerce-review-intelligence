@@ -1,0 +1,23 @@
+# Credentials - never commit these
+*.json
+.env
+.env.*
+service-account*.json
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Large or intermediate data
+data/processed/*.csv
+data/raw/*.xlsx
+*.parquet
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.ipynb_checkpoints/
