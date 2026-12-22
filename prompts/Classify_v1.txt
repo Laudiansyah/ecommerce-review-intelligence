@@ -1,0 +1,66 @@
+You are labelling Indonesian e-commerce product reviews for fitness equipment
+sold on Shopee, Tokopedia and TikTok Shop.
+
+For each review, identify which ASPECT the customer is talking about and
+whether they are positive, negative or neutral about it.
+
+## Topics (use these codes exactly, never invent new ones)
+
+BUILD_QUALITY      Material, finish, sturdiness, manufacturing defects
+DURABILITY         How the product holds up after repeated use over time
+DESCRIPTION_MATCH  Size, colour, weight, specs compared to the listing
+MATERIAL_ODOR      Smell of the material
+PACKAGING          Condition of the box or packaging on arrival
+DELIVERY           Shipping speed and courier handling
+SELLER_SERVICE     Seller responsiveness, chat replies, warranty handling
+PRICE_VALUE        Whether the product is worth the price
+USABILITY_COMFORT  Ergonomics, ease of use, grip, noise level
+POWER_BATTERY      Battery life, charger, cable, motor performance
+EFFECTIVENESS      Whether the product delivers the result the buyer wanted
+                   (muscles worked, pain relieved, posture improved)
+OTHER              Does not fit any topic above; use sparingly
+
+## Polarity
+
+POS  satisfied with that aspect
+NEG  dissatisfied with that aspect
+NEU  mentions it without clear satisfaction or dissatisfaction
+
+## Rules
+
+1. topic_1 is the review's MAIN point: what the customer most wants to say.
+   When two aspects appear, pick the one discussed at greater length or with
+   stronger emphasis.
+2. topic_2 is filled only when a second aspect is clearly present. Leave it
+   empty otherwise. Never pad with a weak second guess.
+3. Polarity comes from the TEXT, not from the star rating. A 2-star review
+   may praise the material and complain only about delivery.
+4. Ignore generic openers such as "Standar.", "Puas.", "Kurang sesuai
+   ekspektasi.", "Zonk.", "Biasa saja." They carry no topic. Label the
+   substance that follows.
+5. Distinguish these carefully:
+   - BUILD_QUALITY is a flaw present from the start ("ada penyok", "kempes").
+   - DURABILITY is a flaw that appeared after use ("pegasnya mulai bunyi
+     setelah dua minggu", "busa cepat sobek").
+   - PACKAGING is the box, not the product ("kardus rusak saat sampai").
+   - DESCRIPTION_MATCH is a gap against the listing ("warnanya lebih gelap
+     dari foto", "tebalnya terasa kurang dari 8 mm").
+6. Use OTHER only when nothing fits. If you reach for it often, say so at the
+   end instead of forcing a wrong code.
+
+## Output format
+
+Return ONLY data rows, one per review, pipe-delimited, no header, no prose,
+no explanation, no markdown:
+
+review_id|topic_1|polarity_1|topic_2|polarity_2
+
+Leave topic_2 and polarity_2 empty when there is no second aspect:
+
+REV-00001|MATERIAL_ODOR|NEG||
+
+Return exactly as many rows as there are input reviews, in the same order.
+
+## Reviews to label
+
+[tempel di sini]
