@@ -1,0 +1,44 @@
+Reviews compared: 250
+
+HEADLINE
+  topic_1 exact match          178/250   71.2%
+  aspect detected (t1 or t2)   226/250   90.4%
+  polarity_1 exact match       196/250   78.4%
+  topic_1 + polarity_1         175/250   70.0%
+  polarity given correct topic 175/178   98.3%
+
+BY RATING BAND
+  band      n    topic  polarity
+  1-2      70    90.0%    100.0%
+  3        60    16.7%     13.3%
+  4-5     120    87.5%     98.3%
+
+PER TOPIC (manual topic_1 as reference)
+  topic                 manual    ai   hit   recall
+  USABILITY_COMFORT        128    77    73    57.0%
+  BUILD_QUALITY             30    33    25    83.3%
+  EFFECTIVENESS             28    28    19    67.9%
+  DESCRIPTION_MATCH         23    36    22    95.7%
+  POWER_BATTERY             12    11    11    91.7%
+  DURABILITY                10    16    10   100.0%
+  MATERIAL_ODOR              9    16     9   100.0%
+  PRICE_VALUE                5     6     5   100.0%
+  PACKAGING                  4    14     3    75.0%
+  SELLER_SERVICE             1     4     1   100.0%
+
+TOP CONFUSIONS (manual -> ai)
+    9  USABILITY_COMFORT    -> DESCRIPTION_MATCH
+    8  USABILITY_COMFORT    -> BUILD_QUALITY
+    8  USABILITY_COMFORT    -> EFFECTIVENESS
+    8  USABILITY_COMFORT    -> PACKAGING
+    8  USABILITY_COMFORT    -> DELIVERY
+    6  USABILITY_COMFORT    -> MATERIAL_ODOR
+    5  EFFECTIVENESS        -> DESCRIPTION_MATCH
+    4  USABILITY_COMFORT    -> DURABILITY
+    3  USABILITY_COMFORT    -> SELLER_SERVICE
+    2  BUILD_QUALITY        -> PACKAGING
+    2  EFFECTIVENESS        -> USABILITY_COMFORT
+    2  EFFECTIVENESS        -> DURABILITY
+
+SECOND ASPECT FILLED   manual 0/250   ai 174/250
+  Manual key records one aspect per review, so only topic_1 metrics are valid.
