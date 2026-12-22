@@ -33,7 +33,7 @@ every script reads from it. To rebuild BigQuery, re-upload
 | 6. Evaluation | Done - reports/stage6_evaluation.md |
 | 7. Weekly metrics | Done - reports/weekly_metrics.md |
 | 8. Scheduled report (GitHub Actions) | Done - runs Mondays 02:00 UTC |
-| 9. Portfolio: README, case study, demo video | README and case study done; video outstanding |
+| 9. Portfolio: README and case study | Done |
 
 ## Results
 
