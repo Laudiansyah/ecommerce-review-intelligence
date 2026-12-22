@@ -35,7 +35,7 @@ the main point. In 67% of the disagreements the human's topic was sitting in
 the model's second slot: the aspect was found, only the ranking differed.
 
 That is a specification failure, not a comprehension failure, and finding it
-is the most useful thing the evaluation did. See `report/stage6_evaluation.md`.
+is the most useful thing the evaluation did. See `reports/stage6_evaluation.md`.
 
 ## Pipeline
 
@@ -46,8 +46,8 @@ is the most useful thing the evaluation did. See `report/stage6_evaluation.md`.
 | 3 | Clean to 1,665 rows | `sql/02_create_clean.sql` |
 | 4 | Taxonomy, then 250 reviews labelled by hand | `docs/taxonomy.md`, `labels/labeling_sample.csv` |
 | 5 | LLM classification of the same 250 | `prompts/classify_v1.txt`, `labels/ai_labels_v1.csv` |
-| 6 | Measure the model against the key | `scripts/evaluate_labels.py`, `report/stage6_evaluation.md` |
-| 7 | Weekly topic metrics and anomaly rule | `sql/07_weekly_metrics.sql`, `report/weekly_metrics.md` |
+| 6 | Measure the model against the key | `scripts/evaluate_labels.py`, `reports/stage6_evaluation.md` |
+| 7 | Weekly topic metrics and anomaly rule | `sql/07_weekly_metrics.sql`, `reports/weekly_metrics.md` |
 | 8 | Scheduled rebuild every Monday | `.github/workflows/weekly-report.yml` |
 
 ## Taxonomy
@@ -94,9 +94,9 @@ volume would bury it; ranking by complaint rate puts it first.
 ## Reproducing
 
 ```bash
-python scripts/label_reviews.py   data/reviews_clean.csv labels/ai_labels_full.csv
-python scripts/weekly_metrics.py  data/reviews_clean.csv labels/ai_labels_full.csv \
-                                  report/weekly_topic_metrics.csv report/weekly_summary.md
+python scripts/label_reviews.py   data/clean/reviews_clean.csv labels/ai_labels_full.csv
+python scripts/weekly_metrics.py  data/clean/reviews_clean.csv labels/ai_labels_full.csv \
+                                  reports/weekly_topic_metrics.csv reports/weekly_summary.md
 python scripts/evaluate_labels.py labels/labeling_sample.csv labels/ai_labels_v1.csv
 ```
 
@@ -133,5 +133,5 @@ labels/    manual answer key and model labels
 prompts/   classification prompts, versioned
 scripts/   labelling, metrics and evaluation
 sql/       BigQuery versions of the same logic
-report/    generated output, refreshed weekly
+reports/    generated output, refreshed weekly
 ```

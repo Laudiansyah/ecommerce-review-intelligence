@@ -25,29 +25,29 @@ jobs:
       - name: Label every review
         run: |
           python scripts/label_reviews.py \
-            data/reviews_clean.csv \
+            data/clean/reviews_clean.csv \
             labels/ai_labels_full.csv
 
       - name: Build weekly metrics and summary
         run: |
           python scripts/weekly_metrics.py \
-            data/reviews_clean.csv \
+            data/clean/reviews_clean.csv \
             labels/ai_labels_full.csv \
-            report/weekly_topic_metrics.csv \
-            report/weekly_summary.md
+            reports/weekly_topic_metrics.csv \
+            reports/weekly_summary.md
 
       - name: Evaluate against the manual answer key
         run: |
           python scripts/evaluate_labels.py \
             labels/labeling_sample.csv \
             labels/ai_labels_v1.csv \
-            > report/stage6_evaluation.txt
+            > reports/stage6_evaluation.txt
 
       - name: Commit refreshed report
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add labels/ai_labels_full.csv report/
+          git add labels/ai_labels_full.csv reports/
           git diff --staged --quiet && echo "nothing changed" && exit 0
           git commit -m "Weekly report refresh"
           git push
